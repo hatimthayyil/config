@@ -65,6 +65,12 @@ in
           };
 
           home.file = {
+            # ai commits in ~/ai without the git CLI, so git-ai's untraced-commit fixup would write
+            # attribution notes there. exclude_repositories matches remote URLs only, and ~/ai has
+            # none. This glob matches the git dir and skips only the fixup.
+            ".git-ai/config.json".text = builtins.toJSON {
+              untraced_fixup_ignored_paths = [ "${config.home.homeDirectory}/ai/.git" ];
+            };
             ".config/herdr".source =
               config.lib.file.mkOutOfStoreSymlink "/home/hatim/code/config/home/hatim/herdr";
             ".config/tuicr".source =
