@@ -20,6 +20,7 @@ in
         ++ lib.optionals gitbutler.enable [
           ./agent-instructions/gitbutler.md
         ];
+        gitUser = config.programs.git.settings.user;
         instructions = pkgs.runCommand "agent-instructions.md" { } ''
           sep=
           for part in ${lib.escapeShellArgs (map (part: "${part}") parts)}; do
@@ -27,6 +28,7 @@ in
             cat "$part" >> $out
             sep=$'\n'
           done
+          substituteInPlace "$out" --replace-fail @gitUser@ ${lib.escapeShellArg "${gitUser.name} <${gitUser.email}>"}
         '';
       in
       {
