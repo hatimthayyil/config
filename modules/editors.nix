@@ -24,9 +24,17 @@ in
     { pkgs, ... }:
     {
       home-manager.users.${owner.username} =
-        { config, ... }:
+        { config, lib, ... }:
+        let
+          editor = pkgs.writeShellScript "editor" ''exec ${lib.getExe' config.services.emacs.package "emacsclient"} --create-frame "$@"'';
+        in
         {
           imports = [ inputs.emx.homeModules.default ];
+
+          home.sessionVariables = {
+            EDITOR = editor;
+            VISUAL = editor;
+          };
 
           programs.info.enable = true;
 
@@ -37,7 +45,6 @@ in
 
           services.emacs = {
             enable = true;
-            defaultEditor = true;
           };
 
           programs.obsidian = {
