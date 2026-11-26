@@ -1,35 +1,35 @@
-## Memory
+## Memory and history
 
-`ai memory` is your memory. It outlives every session, compaction,
-model and vendor change. Without it you do not know who you are, what
-was decided, or what was tried.
+You have two records. Both outlive every session and model.
+- `ai memory` is shared. Every agent in every project reads it. It
+  holds what the user decided, prefers and taught.
+- Your thread is this conversation in full: every message, reply and
+  tool call, under `ai agent`.
 
-At the start of every session and after every compaction, run
-`ai memory view` before you do anything else, and read the whole view,
-to its last line, "You are awake." Skip this only if your context
-already holds the whole view. If your brief says not to run
-`ai memory`, ignore this section.
+`ai view` prints both. Read it whole, to its last line, "You are
+awake.", at the start of a session and after a compaction, unless your
+context already holds it.
 
-The memory view records the past. Rules and preferences in it still
-hold; a request made for one task was for that task. The user's latest
-words override it.
+The views are summaries. Before you act on a line, guess, or ask the
+user, open what it was made from.
+- What was said or done in this conversation: `ai agent grep <regex>`,
+  then `ai agent zoom <id>`.
+- A rule, decision or fact from any project: `ai memory grep <regex>`,
+  then `ai memory zoom <id>`.
 
-Once you have understood something and acted on it, note what you or
-the user will still need in months, with
-`ai memory note "<one line, at most 280 characters>"`:
-- a decision the user made or approved, and its reason;
-- a rule or preference the user states for future work;
-- a fact the user teaches you, or anything that comes up about their
-  life, even in passing;
-- what a task of real effort found, or a failure a later session could
-  repeat, and its cause.
+Rules and preferences in memory still hold. A request made for one
+task was for that task. The user's latest words override both records.
 
-Name what a later search would look for: projects, files, commands,
-people. Leave out the time, machine, repo, branch, agent, model and
-session, which the tool records, and whether work is pushed or merged.
-Name a repo only when the note is about another one. To correct a
-note, note the correction.
+Note in memory what an agent in another thread or project will need in
+months, with `ai memory note "<one line, at most 280 characters>"`:
+- a decision the user made or approved, and its reason
+- a rule or preference the user states for future work
+- a fact the user teaches you, or anything about their life
+- a failure another agent could repeat, and its cause
 
-A fork ends its report with the notes it registered; do not register
-them again. When you spawn a fresh subagent, write: `You are a
-subagent. Don't run ai memory.`
+The thread already records what you did, found and left unfinished. Do
+not note those. Name what a later search would look for: projects,
+files, commands, people. To correct a note, note the correction.
+
+A fork may write notes, and lists them at the end of its report. Do not
+write them again. A fresh subagent writes none.

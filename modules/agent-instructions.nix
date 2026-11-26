@@ -13,14 +13,11 @@ in
       }:
       let
         gitbutler = config.programs.gitbutler;
-        # gitbutler.md is copied from this version's wizard text (policy.rs).
-        gitbutlerPoliciesVersion = "0.23.5";
         parts = [
           ./agent-instructions/core.md
           ./agent-instructions/memory.md
         ]
         ++ lib.optionals gitbutler.enable [
-          gitbutler.agentPolicy
           ./agent-instructions/gitbutler.md
         ];
         instructions = pkgs.runCommand "agent-instructions.md" { } ''
@@ -33,9 +30,6 @@ in
         '';
       in
       {
-        warnings =
-          lib.optional (gitbutler.enable && gitbutler.package.version != gitbutlerPoliciesVersion)
-            "agent-instructions/gitbutler.md is copied from but ${gitbutlerPoliciesVersion}; re-copy the policies from but ${gitbutler.package.version}'s policy.rs.";
         xdg.configFile =
           lib.genAttrs
             [

@@ -46,15 +46,6 @@ in
           description = "GitButler's agent skill, as installed by `but skill install` from {option}`package`.";
         };
 
-        agentPolicy = lib.mkOption {
-          type = lib.types.package;
-          readOnly = true;
-          description = ''
-            GitButler's version-control instructions for agents, as printed by
-            `but agent setup --print` from {option}`package`, without the setup markers.
-          '';
-        };
-
         completions = lib.mkOption {
           type = lib.types.package;
           readOnly = true;
@@ -68,17 +59,6 @@ in
             skill = pkgs.runCommand "gitbutler-skill" { nativeBuildInputs = [ cfg.package ]; } ''
               HOME=$TMPDIR but skill install --path $out
             '';
-
-            agentPolicy =
-              pkgs.runCommand "gitbutler-agent-policy.md" { nativeBuildInputs = [ cfg.package ]; }
-                ''
-                  start='<!-- gitbutler-agent-setup:start -->'
-                  end='<!-- gitbutler-agent-setup:end -->'
-                  HOME=$TMPDIR but agent setup --print > policy.md
-                  grep -qxF "$start" policy.md
-                  grep -qxF "$end" policy.md
-                  grep -vxF -e "$start" -e "$end" policy.md > $out
-                '';
 
             completions = pkgs.runCommand "gitbutler-completions" { nativeBuildInputs = [ cfg.package ]; } ''
               export HOME=$TMPDIR
