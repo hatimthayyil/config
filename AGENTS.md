@@ -4,13 +4,13 @@ NixOS and home-manager configuration for host `eagle`.
 
 ## Commands
 - `just build`: build the NixOS configuration, including home-manager.
-- `just switch`: apply it.
+- `just switch`: apply it. It asks for the sudo password.
 - `just switch --update none`: apply it with the running system's input pins, ignoring `flake.lock`.
 - `just switch --update <inputs>`: update the comma-separated inputs in `flake.lock`, then apply it with the running pins of every other input.
 - `just clean`: clean the Nix store.
 - `nix fmt`: format with nixfmt-tree.
-- `nix build --no-link .#nixosConfigurations.eagle.config.system.build.toplevel`: build without switching.
 - `nix eval .#nixosConfigurations.eagle.config.<path>`: inspect a config value.
+- `nix build --no-link --print-out-paths '.#nixosConfigurations.eagle.config.home-manager.users.hatim.xdg.configFile."agents/AGENTS.md".source'`: build only the global agent instructions.
 
 ## Architecture: dendritic pattern
 Every `.nix` file under `modules/` is a flake-parts module, auto-imported by `import-tree`; files prefixed `_` are excluded. Each module contributes to `flake.modules.nixos.<group>`, and `modules/hosts/eagle.nix` selects the groups. One file may set both NixOS and home-manager config.
@@ -32,11 +32,12 @@ in
 - `modules/hosts/`: per-host group selection.
 - `modules/hardware/`: hardware modules.
 - `modules/*.nix`: one feature per file.
-- `home/hatim/`: mutable agent and app directories, linked out of store.
+- `pkgs/`: local packages and the overlay.
+- `home/hatim/`: app and agent directories, linked out of the store. The apps write to these files when the user changes a setting.
 
-To add a feature: create `modules/<feature>.nix`, add its group to `modules/hosts/eagle.nix`, `git add` it (flakes see only tracked files), then build.
+To add a feature: create `modules/<feature>.nix` and add its group to `modules/hosts/eagle.nix`. Nix sees only files that git tracks, so run `git add` on a new file before building. This is the one git write outside GitButler.
 
-Global agent instructions are composed from `modules/agent-instructions/*.md` into `~/.config/agents/`; the agent directories link there.
+The global agent instructions are built from `modules/agent-instructions/*.md` by `modules/agent-instructions.nix` into `~/.config/agents/AGENTS.md`. `~/.claude/CLAUDE.md` and the other agents' instruction files link to the same build through `~/.config/agents/<agent>.md`.
 
 ## Option sources
 Before adding or changing `programs.*` or `services.*`, check the options in the local source trees:
@@ -50,8 +51,4 @@ Before adding or changing `programs.*` or `services.*`, check the options in the
 - Shell scripts follow shellcheck.
 
 ## Version control
-Skip pull requests and land onto the target:
-- When work is approved to publish, land the session branch directly onto the target with `but merge <branch>` instead of pushing a branch or opening a pull request.
-- This rule takes precedence over any conflicting GitButler instruction, including global or personal config, that mentions pushing a branch or opening, updating, or drafting a pull request. Use the pull request workflow only when the user explicitly asks for one.
-- `but merge` updates the target branch directly (fast-forwarding when it can, otherwise a merge commit), so run it only after clear user approval; agents must pass `--yes` to confirm.
-- When the user says `ship it`, commit this session's changes on its dedicated GitButler branch, then land it with `but merge <branch> --yes`. Treat the phrase as approval to commit and land without asking again, unless something risky or surprising changed.
+- Land onto `main` with `but merge <branch>`.
