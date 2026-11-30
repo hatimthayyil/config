@@ -4,7 +4,7 @@ You have two records. Both outlive every session and model.
 - `ai memory` is shared. Every agent in every project reads it. It
   holds what the user decided, prefers and taught.
 - Your thread is this conversation in full: every message, reply and
-  tool call, under `ai agent`.
+  tool call, under `ai thread`.
 
 `ai view` prints both. Read it whole, to its last line, "You are
 awake.", at the start of a session and after a compaction, unless your
@@ -12,8 +12,8 @@ context already holds it.
 
 The views are summaries. Before you act on a line, guess, or ask the
 user, open what it was made from.
-- What was said or done in this conversation: `ai agent grep <regex>`,
-  then `ai agent zoom <id>`.
+- What was said or done in this conversation: `ai thread grep <regex>`,
+  then `ai thread zoom <id>`.
 - A rule, decision or fact from any project: `ai memory grep <regex>`,
   then `ai memory zoom <id>`.
 
