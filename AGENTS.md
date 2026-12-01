@@ -37,7 +37,7 @@ in
 
 To add a feature: create `modules/<feature>.nix` and add its group to `modules/hosts/eagle.nix`. Nix sees only files that git tracks, so run `git add` on a new file before building. This is the one git write outside GitButler.
 
-The global agent instructions are built from `modules/agent-instructions/*.md` by `modules/agent-instructions.nix` into `~/.config/agents/AGENTS.md`. `~/.claude/CLAUDE.md` and the other agents' instruction files link to the same build through `~/.config/agents/<agent>.md`.
+The global agent instructions are built from `modules/agents-md/*.md` by `modules/agents-md.nix` into `~/.config/agents/AGENTS.md`. `~/.claude/CLAUDE.md` and the other agents' instruction files link to the same build through `~/.config/agents/<agent>.md`.
 
 ## Option sources
 Before adding or changing `programs.*` or `services.*`, check the options in the local source trees:

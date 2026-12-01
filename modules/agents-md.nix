@@ -3,7 +3,7 @@ let
   inherit (config) owner;
 in
 {
-  flake.modules.nixos.agent-instructions = {
+  flake.modules.nixos.agents-md = {
     home-manager.users.${owner.username} =
       {
         config,
@@ -12,13 +12,10 @@ in
         ...
       }:
       let
-        gitbutler = config.programs.gitbutler;
         parts = [
-          ./agent-instructions/core.md
-          ./agent-instructions/memory.md
-        ]
-        ++ lib.optionals gitbutler.enable [
-          ./agent-instructions/gitbutler.md
+          ./agents-md/core.md
+          ./agents-md/ai-tools.md
+          ./agents-md/version-control.md
         ];
         gitUser = config.programs.git.settings.user;
         instructions = pkgs.runCommand "agent-instructions.md" { } ''

@@ -52,7 +52,7 @@
         claude
         codex
         agent-skills
-        agent-instructions
+        agents-md
 
         # Networking and security
         networking
