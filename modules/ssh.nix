@@ -25,6 +25,11 @@ in
             ControlPath = "~/.ssh/master-%r@%n:%p";
             ControlPersist = "no";
           };
+          "github.com" = {
+            ControlMaster = "auto";
+            ControlPath = "/run/user/%i/ssh-%C";
+            ControlPersist = "10m";
+          };
           "ssh.lightning.ai" = {
             IdentityFile = "~/.ssh/lightning_rsa";
             IdentitiesOnly = true;
