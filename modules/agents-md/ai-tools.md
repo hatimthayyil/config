@@ -11,4 +11,4 @@ Open and view the source nodes, prior to acting on, guessing, or asking me about
 - Memory: `ai memory grep <regex>` and `ai memory zoom <id>`.
 - Thread: `ai thread grep <regex>` and `ai thread zoom <id>`.
 
-For details relevant to a shared memory, add a memory note with `ai memory note "<one line, at most 280 characters>"`. For details that are relevant for the current thread only, you do not need to add a memory note. The thread already records every conversation. Err on the side of adding a note. Name what a later search would look for: projects, files, commands, people. To correct a note, note the correction.
+For details relevant to a shared memory, add a memory note with `ai memory note "<one line, at most 280 characters>"`. For details that are relevant for the current thread only, you do not need to add a memory note. The thread already records every conversation. Name what a later search would look for: projects, files, commands, people. To correct a note, note the correction.
