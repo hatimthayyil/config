@@ -51,4 +51,4 @@ Before adding or changing `programs.*` or `services.*`, check the options in the
 - Shell scripts follow shellcheck.
 
 ## Version control
-- Land onto `main` with `but merge <branch>`.
+- Land onto `main` with `but merge --no-ff <branch>`.

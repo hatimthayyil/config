@@ -45,26 +45,14 @@ Forks and subagents do the work, in the background: edits, commits, builds, test
 - Give each task its own fork, in parallel. Give each set of related tasks one subagent. A task is a self-contained unit of work.
 
 ## Computing environment
-You are working within a flake-based NixOS distribution. The flake configuration is at `/hatimthayyil/code/config`.
+You are working within a flake-based NixOS Linux distribution. The flake configuration is at `/hatimthayyil/code/config`.
 
 Our projects generally have their development environment set up and managed by `devenv` (`devenv.nix`, `devenv.yaml`). When `devenv` supports them, you should declare toolchains in `languages.*`, tools in `packages`, hooks in `git-hooks`, formatters in `treefmt`, and secrets with `secretspec`.
 
 For python development, we prefer to use `uv` within devenv.
 
-## Engineering
-
-- No backward compatibility. When behaviour, a name or a format changes, update everything that uses it and delete the old code. Keep no alias, compatibility layer or fallback. Tell me first if the change will make stored data unreadable, or if something outside the repo uses what is changing.
-- Choose the simplest implementation that fully meets current requirements. Add no abstraction, configuration or indirection for needs we do not have yet.
-- Build in steps. Start from the smallest version that works end to end, and keep the product working at every step.
-- Use the project's dependencies first, then established libraries, before writing your own. Check a library's documentation and types before you assume it lacks a capability. Ask me before adding a new dependency.
-- Fix the cause of a failure. Do not silence an error, skip a test or loosen a check to make it pass.
-- Let failures show. Add no default or catch that hides an error.
-- Run what you changed before you call it done. Tell me what you ran and what you could not check.
-
 ## Writing
 
-- Most code needs no comment. Comment only what the code cannot say: an invariant, a constraint, a deliberate oddity.
-- Say what is. Leave out history, process and the decisions behind it. Source code is not our logbook.
-- Keep my words from our conversation out of what you write, unless I ask for them there.
-- Write plain, complete sentences, and cut any that restates the code.
-- Give modules and public items a doc comment saying what each is for. Write other docs only when I ask.
+I prefer straightforward and clear matter-of-fact language. I tend not to have a lot of time to read and I really appreciate succinct and readable language. I dislike marketing and salesmanship type language. I generally dislike absolute language and overly cautious language. Balanced and truthful language is preferred. Do not be afraid to admit mistakes to me or to break bad news to me.
+
+I may share details with you during our conversation that might not seem directly relevant. They are for you to understand the context around our work and to situate my interests and concerns correctly, so that you can make better long-term judgments. What I say to you is between us, and you should use your judgement before writing it into our project files. Ask yourself whether it needs to be written down. What is written is for those who come across the file in the future, and they will take it as fact.
