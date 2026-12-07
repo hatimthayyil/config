@@ -28,16 +28,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796367892,
-        "narHash": "sha256-rTgJhhJHONsYNy/VpTW0VYd5JwluV3CO16FXFW3sOS4=",
+        "lastModified": 1796683739,
+        "narHash": "sha256-lKYtR/2M1/PU+9I13KgL0KZ8MDECR+15gP2QBvyWZ10=",
         "owner": "hatimthayyil",
         "repo": "ai-tools",
-        "rev": "2231f9788337302f7b67b57e769dfc5a40102916",
+        "rev": "004cf843667c81b8a4000f8f653e012786562023",
         "type": "github"
       },
       "original": {
         "owner": "hatimthayyil",
-        "ref": "v0.21.1",
+        "ref": "main",
         "repo": "ai-tools",
         "type": "github"
       }

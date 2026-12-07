@@ -137,7 +137,7 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     # ai-tools: programs.ai-tools and services.ai-tools Home Manager module
     ai-tools = {
-      url = "github:hatimthayyil/ai-tools/v0.21.1";
+      url = "github:hatimthayyil/ai-tools/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Pinned agent skills
