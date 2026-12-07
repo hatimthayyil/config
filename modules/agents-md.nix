@@ -40,6 +40,7 @@ in
             (_: {
               source = instructions;
             });
+        home.file.".gemini/GEMINI.md".source = instructions;
       };
   };
 }
