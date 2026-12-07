@@ -40,6 +40,12 @@ in
               gpg.ssh.allowedSignersFile = "~/.ssh/allowed_signers";
               commit.gpgSign = false;
               tag.gpgSign = true;
+
+              # Push over HTTPS (gh credential helper, no YubiKey touch); fetch stays on SSH.
+              url."https://github.com/".pushInsteadOf = [
+                "git@github.com:"
+                "ssh://git@github.com/"
+              ];
             };
 
             settings.alias = {
