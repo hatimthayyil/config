@@ -24,6 +24,7 @@ in
       systemd.tmpfiles.rules = [
         "d /hatimthayyil/cache 0755 ${owner.username} users -"
         "d /hatimthayyil/cache/uv 0755 ${owner.username} users -"
+        "d /hatimthayyil/cache/npm 0755 ${owner.username} users -"
       ];
 
       # HM: development tools and runtimes
@@ -68,7 +69,15 @@ in
             # Cache on /hatimthayyil: same filesystem as the .venvs, so uv hardlinks from it.
             settings.cache-dir = "/hatimthayyil/cache/uv";
           };
-          npm.enable = true;
+          npm = {
+            enable = true;
+            # Setting `settings` replaces the module default, so `prefix` is restated.
+            # Global installs stay in ~/.npm; only the cache (_cacache, _npx, _logs) moves.
+            settings = {
+              prefix = "\${HOME}/.npm";
+              cache = "/hatimthayyil/cache/npm";
+            };
+          };
           bun.enable = true;
           awscli.enable = true;
         };
