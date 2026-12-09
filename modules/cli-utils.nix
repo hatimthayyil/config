@@ -104,6 +104,7 @@ in
           pkgs.tokei
           pkgs.tree
           pkgs.dust
+          pkgs.gdu
           pkgs.ncdu
           pkgs.fselect
           pkgs.sd
