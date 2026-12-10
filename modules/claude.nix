@@ -26,6 +26,11 @@ in
         };
       };
 
+      # Same ageing as /tmp (systemd's tmp.conf: `q /tmp 1777 root root 10d`).
+      systemd.tmpfiles.rules = [
+        "d /hatimthayyil/tmp/claude 0700 ${owner.username} users 10d"
+      ];
+
       home-manager.users.${owner.username} =
         { config, ... }:
         {
@@ -37,6 +42,7 @@ in
             sessionVariables = {
               CLAUTH_NO_UPDATE = "1";
               CLAUDE_CODE_AUTO_CONNECT_IDE = "false";
+              CLAUDE_CODE_TMPDIR = "/hatimthayyil/tmp/claude"; # off the nearly full root disk
             };
             file.".claude".source =
               config.lib.file.mkOutOfStoreSymlink "/home/hatim/code/config/home/hatim/claude";
