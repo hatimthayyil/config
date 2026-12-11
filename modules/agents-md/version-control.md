@@ -1,9 +1,9 @@
 ## Version control
 
-End each commit with trailers that identify the tool and model `<tool> (<model>)`, the tool and model you run as. Name me as `@gitUser@`.
+End each commit with two trailers. `<tool> (<model>)` is the tool and model you run as.
 
-- `Generated-by: <agent>`
-- `Directed-by: <user>`
+- `Generated-by: <tool> (<model>)`
+- `Directed-by: @gitUser@`
 
 ### GitButler
 
