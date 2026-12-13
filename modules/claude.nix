@@ -8,9 +8,38 @@ let
 in
 {
   flake.modules.nixos.claude =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     let
       llm-agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+
+      # PreToolUse hook on the Agent tool: refuse a call that names no model.
+      # Exempt: forks, which run on their parent's model, and the built-in types
+      # whose definition sets a model of its own (claude-code-guide and web-fetch
+      # use Haiku, statusline-setup uses Sonnet).
+      require-subagent-model = pkgs.writeShellApplication {
+        name = "require-subagent-model";
+        runtimeInputs = [ pkgs.jq ];
+        text = ''
+          input=$(cat)
+          model=$(jq -r '.tool_input.model // ""' <<<"$input")
+          type=$(jq -r '.tool_input.subagent_type // ""' <<<"$input")
+
+          if [ -n "$model" ]; then
+            exit 0
+          fi
+          case "$type" in
+            fork | claude-code-guide | web-fetch | statusline-setup) exit 0 ;;
+          esac
+
+          jq -n '{
+            hookSpecificOutput: {
+              hookEventName: "PreToolUse",
+              permissionDecision: "deny",
+              permissionDecisionReason: "This Agent call names no model. Call it again with `model` set to one of sonnet, opus, haiku or fable, chosen for the task. A fork needs none."
+            }
+          }'
+        '';
+      };
     in
     {
       environment.etc."claude-code/managed-settings.json" = {
@@ -23,6 +52,19 @@ in
           };
           enabledPlugins."ai@ai" = true;
           appendPlugins = [ "ai@ai" ];
+          # A subagent started without a model runs on Opus, not the session's model.
+          env.CLAUDE_CODE_SUBAGENT_MODEL = "opus";
+          hooks.PreToolUse = [
+            {
+              matcher = "Agent|Task"; # Task is the tool's old name
+              hooks = [
+                {
+                  type = "command";
+                  command = lib.getExe require-subagent-model;
+                }
+              ];
+            }
+          ];
         };
       };
 
