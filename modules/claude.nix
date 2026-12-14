@@ -52,6 +52,11 @@ in
           };
           enabledPlugins."ai@ai" = true;
           appendPlugins = [ "ai@ai" ];
+          # Remote Control makes Claude Code ask agents for a `Claude-Session: <link>` commit trailer. Commits carry two trailers only.
+          attribution = {
+            commit = "";
+            sessionUrl = false;
+          };
           # A subagent started without a model runs on Opus, not the session's model.
           env.CLAUDE_CODE_SUBAGENT_MODEL = "opus";
           hooks.PreToolUse = [
