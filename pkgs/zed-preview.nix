@@ -18,11 +18,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zed-preview";
-  version = "1.33.0";
+  version = "1.34.0";
 
   src = fetchurl {
     url = "https://github.com/zed-industries/zed/releases/download/v${finalAttrs.version}-pre/zed-linux-x86_64.tar.gz";
-    hash = "sha256-uWZk2Ysi4okg2G0AYXqYmDUcU6bipzyXwz0/3CT2wIc=";
+    hash = "sha256-BkcbNumfNeS9jYT3OwWwjx7KoLKlpJsV3URW0PdcjOw=";
   };
 
   nativeBuildInputs = [
