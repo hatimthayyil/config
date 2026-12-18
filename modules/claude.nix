@@ -85,6 +85,7 @@ in
             packages = [
               llm-agents.claude-code
               pkgs.clauth
+              pkgs.sox # voice input: Claude Code records with sox's rec
             ];
             sessionVariables = {
               CLAUTH_NO_UPDATE = "1";
