@@ -631,11 +631,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797706918,
-        "narHash": "sha256-Lv3ApnW9E/PhDrgancgLxWa+8FlV10KnhPQ4AOJzq2Y=",
+        "lastModified": 1797711793,
+        "narHash": "sha256-cN/TKJxLUkgLZeQiqOJ3EKPyhNAMBVCGbJhKCsAjvLg=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "59ce63d041979c21d41ef01d385b12ac6a3fabdc",
+        "rev": "e2f86aac1f9f244b4cc1ce303d3b724c4af83622",
         "type": "github"
       },
       "original": {
