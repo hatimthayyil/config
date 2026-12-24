@@ -107,6 +107,8 @@ in
             zed-external-agents = allowRegex "zed-external-agents" "^${home}/\\.local/share/zed/external_agents/.*$";
             claude-code-native = allowRegex "claude-code-native" "^${home}/\\.local/share/claude/versions/[^/]+$";
             claude-desktop-code = allowRegex "claude-desktop-code" "^${home}/\\.config/Claude/claude-code/[^/]+/claude$";
+            # The store's app/ is mounted over this folder; the number changes with each release.
+            shamela = allowRegex "shamela" "^/hatimthayyil/shamela/app/linux/64/[0-9]+/shamela$";
 
             crates-io = allowDestHost "crates-io" "^(|.*\\.)crates\\.io$";
             niks3 = allowDestHost "niks3" "^niks3\\.thayyil\\.workers\\.dev$";

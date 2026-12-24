@@ -65,11 +65,13 @@ jobs:
       # Verify only; eagle fills cache.thayyil.net when it switches.
       # --keep-going so one run reports every broken package.
       - id: build
-        name: Build NixOS configuration
+        name: Build
+        env:
+          INSTALLABLE: ${{ steps.update.outputs.installable }}
         if: steps.update.outputs.changed == 'true' && steps.seen.outputs.seen != 'true'
         shell: bash
         run: >
-          nix build .#nixosConfigurations.eagle.config.system.build.toplevel
+          nix build "$INSTALLABLE"
           --print-build-logs
           --keep-going
           --builders ""
@@ -81,8 +83,9 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: update flake (${{ matrix.update }})"
+      # Nothing pending also ends a failure to look for updates.
       - name: Close failure issue
-        if: steps.build.outcome == 'success'
+        if: steps.build.outcome == 'success' || steps.update.outputs.changed == 'false'
         run: .github/scripts/update-issue.sh close
       - name: Report failure
         if: failure()
