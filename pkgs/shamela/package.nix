@@ -6,16 +6,26 @@
   squashfsTools,
   buildFHSEnv,
   writeShellScript,
+  writeShellApplication,
   writeShellScriptBin,
   coreutils,
+  curl,
   dbus,
+  gnugrep,
+  gnused,
+  gnutar,
+  jq,
   libnotify,
+  nix,
   xdg-utils,
+  xz,
 }:
 
 let
   pname = "shamela";
   version = "1448.12";
+  # The number the program knows itself by, and the name of its folder.
+  build = "112";
 
   meta = {
     description = "Library of Arabic and Islamic texts (al-Maktaba al-Shamela)";
@@ -64,11 +74,12 @@ let
       install -Dm644 -t "$out/share/icons/hicolor/96x96/apps" \
         launcher/usr/share/icons/hicolor/96x96/apps/shamela.png
 
+      test -x app/linux/64/${build}/shamela
       # At startup the program installs this copy of the launcher over
       # shamela.AppImage in its home folder.
-      rm app/linux/64/*/staged_launcher
+      rm -f app/linux/64/${build}/staged_launcher
       # A flag to show the release notes once, which the program deletes.
-      rm app/linux/64/*/release_update.txt
+      rm -f app/linux/64/${build}/release_update.txt
 
       mkdir -p "$out/share/shamela"
       cp -r app database "$out/share/shamela/"
@@ -142,7 +153,7 @@ buildFHSEnv {
     export QT_QPA_PLATFORM=xcb
     # Empty turns off crash reports, which go to the developers' Sentry server.
     export SHAMELA_SENTRY_DSN=
-    exec "$SHAMELA_HOME"/app/linux/64/*/shamela "$@"
+    exec "$SHAMELA_HOME"/app/linux/64/${build}/shamela "$@"
   '';
 
   extraInstallCommands = ''
@@ -164,5 +175,19 @@ buildFHSEnv {
 
   passthru = {
     inherit unwrapped;
+    updateScript = lib.getExe (writeShellApplication {
+      name = "update-shamela";
+      runtimeInputs = [
+        coreutils
+        curl
+        gnugrep
+        gnused
+        gnutar
+        jq
+        nix
+        xz
+      ];
+      text = builtins.readFile ./update.sh;
+    });
   };
 }
