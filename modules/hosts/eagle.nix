@@ -72,6 +72,7 @@
         # Study
         study-math
         study-linguistics
+        shamela
         science
       ])
       ++ [
