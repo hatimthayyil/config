@@ -60,7 +60,7 @@ let
         /Size of section headers/ { size = $5 }
         /Number of section headers/ { count = $5 }
         END { print start + size * count }')
-      unsquashfs -no-progress -offset "$offset" -dest launcher shamela.AppImage
+      unsquashfs -no-progress -no-xattrs -offset "$offset" -dest launcher shamela.AppImage
       install -Dm644 -t "$out/share/icons/hicolor/96x96/apps" \
         launcher/usr/share/icons/hicolor/96x96/apps/shamela.png
 
