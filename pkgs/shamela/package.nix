@@ -140,6 +140,8 @@ buildFHSEnv {
   runScript = writeShellScript "shamela-run" ''
     unset QT_PLUGIN_PATH QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE
     export QT_QPA_PLATFORM=xcb
+    # Empty turns off crash reports, which go to the developers' Sentry server.
+    export SHAMELA_SENTRY_DSN=
     exec "$SHAMELA_HOME"/app/linux/64/*/shamela "$@"
   '';
 
