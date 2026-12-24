@@ -15,11 +15,21 @@ in
           inputs = lib.mkOption {
             type = lib.types.listOf input;
             default = [ ];
-            description = "Inputs to update; empty updates every input and pinned package.";
+            description = "Inputs to update; empty updates every input and every pinned package without its own update.";
           };
           trigger = lib.mkOption {
-            type = input;
+            type = lib.types.nullOr input;
+            default = null;
             description = "Input whose locked revision must move for the update to build and commit.";
+          };
+          package = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+            description = ''
+              Pinned package to update with its updateScript, instead of inputs.
+              Its version must move for the update to build and commit, and only
+              the package is built.
+            '';
           };
         };
       }
@@ -33,6 +43,8 @@ in
         inputs = [ "llm-agents" ];
         trigger = "llm-agents";
       };
+      # Separate from `all`, so that neither holds the other back.
+      shamela.package = "shamela";
     };
 
     flake.ci = {
