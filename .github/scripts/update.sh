@@ -15,7 +15,7 @@ if [[ -n $package ]]; then
   installable=$eagle.pkgs.$package
 else
   subject=$trigger
-  installable=$eagle.config.system.build.toplevel
+  installable=.#ci.system
 fi
 
 current() {

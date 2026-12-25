@@ -21,7 +21,7 @@ jobs:
       # to the runner. --builders ""/--max-jobs 2 are the flags
       # nixbuild-action documents for IFD and build-log issues.
       - run: >
-          nix build .#nixosConfigurations.eagle.config.system.build.toplevel
+          nix build .#ci.system
           --print-build-logs
           --builders ""
           --max-jobs 2
