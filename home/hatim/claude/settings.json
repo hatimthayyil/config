@@ -1,16 +1,17 @@
 {
-  "attribution": {
-    "commit": ""
-  },
   "cleanupPeriodDays": 99999,
   "syncClaudeAiSkills": false,
   "env": {},
+  "attribution": {
+    "commit": ""
+  },
   "permissions": {
     "allow": [
       "mcp__acp__Bash"
     ],
     "defaultMode": "auto"
   },
+  "model": "opus",
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "claude-in-chrome": "off"
@@ -22,7 +23,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/nix/store/g5fckna5pxk85v103kgk08y4jdfpany8-git-ai-1.7.5/bin/git-ai checkpoint claude --hook-input stdin"
+            "command": "/home/hatim/.nix-profile/bin/git-ai checkpoint claude --hook-input stdin"
           }
         ]
       }
@@ -42,7 +43,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/nix/store/g5fckna5pxk85v103kgk08y4jdfpany8-git-ai-1.7.5/bin/git-ai checkpoint claude --hook-input stdin"
+            "command": "/home/hatim/.nix-profile/bin/git-ai checkpoint claude --hook-input stdin"
           }
         ]
       }
@@ -71,7 +72,6 @@
       }
     ]
   },
-  "autoCompactEnabled": false,
   "worktree": {
     "baseRef": "head"
   },
@@ -85,7 +85,8 @@
     "rust-analyzer-lsp@claude-plugins-official": false,
     "svelte@svelte": false,
     "superpowers@claude-plugins-official": false,
-    "typescript-lsp@claude-plugins-official": false
+    "typescript-lsp@claude-plugins-official": false,
+    "recap-plus@claude-recap-plus": true
   },
   "extraKnownMarketplaces": {
     "cloudflare": {
@@ -105,24 +106,52 @@
         "source": "github",
         "repo": "VoltAgent/awesome-claude-code-subagents"
       }
+    },
+    "claude-recap-plus": {
+      "source": {
+        "source": "github",
+        "repo": "skanehira/claude-recap-plus"
+      }
     }
   },
   "feedbackDrafts": "off",
+  "spinnerTipsEnabled": true,
   "effortLevel": "xhigh",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "high"
     },
     "claude-haiku-5-5": {
       "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "xhigh"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "high"
     }
   },
+  "askUserQuestionTimeout": "never",
   "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "timeFormat": "12-hour",
   "autoMemoryEnabled": false,
   "skipWorkflowUsageWarning": true,
-  "theme": "light",
+  "theme": "auto",
   "editorMode": "vim",
-  "verbose": true,
+  "verbose": false,
+  "preferredNotifChannel": "auto",
+  "autoCompactEnabled": false,
+  "precomputeCompactionEnabled": false,
+  "idleCompaction": false,
+  "fileCheckpointingEnabled": true,
+  "showTurnDuration": true,
+  "remoteControlAtStartup": true,
+  "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "voiceEnabled": true
 }

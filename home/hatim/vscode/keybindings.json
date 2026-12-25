@@ -3,5 +3,15 @@
     {
         "key": "alt+z",
         "command": "workbench.action.toggleMaximizedAuxiliaryBar"
+    },
+    {
+        "key": "alt+g",
+        "command": "workbench.action.terminal.goToRecentDirectory",
+        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
+    },
+    {
+        "key": "ctrl+g",
+        "command": "-workbench.action.terminal.goToRecentDirectory",
+        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
     }
 ]

@@ -1,14 +1,20 @@
 {
-  "defaultProvider": "deepseek",
-  "defaultModel": "deepseek-flash",
+  "defaultProvider": "openai",
+  "defaultModel": "gpt-6.3-astra",
   "defaultThinkingLevel": "high",
   "theme": "light",
   "enabledModels": [
     "deepseek/deepseek-flash",
-    "zai/glm-5.3"
+    "zai/glm-5.3",
+    "openai/gpt-6.3-astra"
   ],
   "packages": [
-    "npm:pi-autoresearch",
+    {
+      "source": "npm:pi-autoresearch",
+      "extensions": [
+        "+extensions/pi-autoresearch/index.ts"
+      ]
+    },
     "npm:pi-zotero",
     "npm:pi-reasonix",
     "/home/hatim/code/config/home/hatim/pi",
@@ -22,11 +28,21 @@
         "-extensions/mcp/index.ts"
       ]
     },
-    "npm:pi-rewind"
+    "npm:pi-rewind",
+    "npm:pi-repl-mode"
   ],
   "extensions": [
-    "/home/hatim/.nix-profile/share/ai/plugins/pi"
+    "/home/hatim/.nix-profile/share/ai/plugins/pi",
+    "+builtin:llama.cpp",
+    "+builtin:mcp",
+    "+builtin:tool-search",
+    "-builtin:codemode"
   ],
-  "lastChangelogVersion": "1.3.0",
-  "hideThinkingBlock": true
+  "lastChangelogVersion": "1.10.0",
+  "hideThinkingBlock": true,
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-autoresearch\",\"scope\":\"user\"}": "1.9.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.80.0",
+    "{\"source\":\"npm:pi-repl-mode\",\"scope\":\"user\"}": "0.1.0"
+  }
 }
