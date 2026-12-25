@@ -68,6 +68,10 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.updateScript = nix-update-script {
     extraArgs = [
       "--flake"
+      # The default source, the releases feed, also lists tags with no release yet.
+      "--use-github-releases"
+      # GitHub marks every preview a prerelease, which nix-update skips by default.
+      "--version=unstable"
       "--version-regex"
       "^v(.*)-pre$"
     ];
