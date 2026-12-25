@@ -37,9 +37,11 @@ switch update="":
 clean:
     nh clean all
 
+# Update every input and pinned package. Shamela is separate because CI, whose downloads its site refuses, leaves it out
 update:
     nix flake update
     nix run .#update-packages
+    nix run .#update-packages -- shamela
 
 upgrade:
     just update && just build && just switch

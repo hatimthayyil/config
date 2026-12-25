@@ -1,6 +1,6 @@
 { inputs, config, ... }:
 let
-  inherit (config.ci) updates;
+  inherit (config.ci) refused updates;
 in
 {
   perSystem =
@@ -33,7 +33,8 @@ in
         '';
     in
     {
-      # Updates the named packages, or every one without its own entry in ci.updates.
+      # Updates the named packages, or without a name every one that is neither
+      # refused in CI nor has its own entry in ci.updates.
       packages.update-packages = pkgs.writeShellApplication {
         name = "update-packages";
         runtimeInputs = [
@@ -42,7 +43,9 @@ in
         ];
         text = ''
           if (($# == 0)); then
-            set -- ${lib.escapeShellArgs (lib.subtractLists updatedAlone (lib.attrNames updatable))}
+            set -- ${
+              lib.escapeShellArgs (lib.subtractLists (updatedAlone ++ refused) (lib.attrNames updatable))
+            }
           fi
           for name in "$@"; do
             case $name in
