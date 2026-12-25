@@ -47,5 +47,6 @@
     }
   },
   "diffEditor.renderSideBySide": false,
+  "calva.enableClojureLspOnStart": "when-file-opened-use-furthest-project",
   "workbench.colorTheme": "Light 2026"
 }
