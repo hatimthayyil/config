@@ -97,6 +97,7 @@ in
             pkgs.just
             pkgs.curl
             pkgs.curlie
+            pkgs.http-nu
             pkgs.openssl
             pkgs.shellcheck
             # pkgs.secretspec # Included with devenv.
