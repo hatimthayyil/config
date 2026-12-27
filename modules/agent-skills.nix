@@ -20,7 +20,7 @@ in
           stop-slop = github.hardikpandya.stop-slop.stop-slop;
         }
         // lib.optionalAttrs config.programs.gitbutler.enable {
-          but = config.programs.gitbutler.skill;
+          gitbutler = config.programs.gitbutler.skill;
         };
 
         sync = pkgs.writeShellApplication {
