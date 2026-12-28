@@ -28,8 +28,7 @@
         "-extensions/mcp/index.ts"
       ]
     },
-    "npm:pi-rewind",
-    "npm:pi-repl-mode"
+    "npm:pi-rewind"
   ],
   "extensions": [
     "/home/hatim/.nix-profile/share/ai/plugins/pi",
