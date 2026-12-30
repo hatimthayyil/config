@@ -58,6 +58,20 @@ let
     });
   };
 
+  # LLVM 23 crashes building OpenSnitch's eBPF modules (NixOS/nixpkgs#608005).
+  # LLVM 21 built them in the nixpkgs before that.
+  # FIXME: remove after evilsocket/opensnitch#1686 is fixed in nixpkgs
+  opensnitch-ebpf-fix-overlay = final: prev: {
+    linuxPackages = prev.linuxPackages.extend (
+      _: kernelPrev: {
+        opensnitch-ebpf = kernelPrev.opensnitch-ebpf.override {
+          llvmPackages = final.llvmPackages_21;
+          inherit (final.llvmPackages_21) clang-tools;
+        };
+      }
+    );
+  };
+
   local-packages = import ../pkgs/overlay.nix { inherit inputs; };
 
   default =
@@ -72,6 +86,7 @@ let
     // (devenv-overlay final prev)
     // (zotero-fix-overlay final prev)
     // (filen-desktop-fix-overlay final prev)
+    // (opensnitch-ebpf-fix-overlay final prev)
     // (local-packages final prev);
 in
 {
