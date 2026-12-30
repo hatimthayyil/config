@@ -328,7 +328,6 @@ in
             ];
             extraPackages = [
               pkgs.repomix
-              pkgs.mcp-nixos
             ];
             userSettings = {
               context_servers = {
