@@ -1,7 +1,7 @@
 build:
     nh os build . -kK -o "${XDG_STATE_HOME:-$HOME/.local/state}/nix/eagle-build"
 
-# Follow flake.lock. --update none keeps the running input pins; --update emx,helix updates those inputs and keeps the rest
+# Follow flake.lock. --update none keeps the running input pins; --update emx,llm-agents updates those inputs and keeps the rest
 [arg("update", long="update", short="u")]
 switch update="":
     #!/usr/bin/env bash

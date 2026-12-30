@@ -346,13 +346,8 @@ in
           programs.neovim.enable = false;
           programs.helix = {
             enable = true;
-            package = inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.default;
             settings = {
-              theme = {
-                dark = "gruvbox_dark_hard";
-                light = "gruvbox_light_hard";
-                fallback = "gruvbox_light_hard";
-              };
+              theme = "gruvbox_dark_hard";
               editor = {
                 line-number = "relative";
                 cursorline = true;
