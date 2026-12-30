@@ -111,19 +111,31 @@ in
     {
       home-manager.sharedModules = [ config.flake.modules.homeManager.gitbutler ];
 
-      home-manager.users.${owner.username} = {
-        programs.gitbutler = {
-          enable = true;
-          package = llm-agents.but;
-          settings = {
-            telemetry = {
-              appMetricsEnabled = false;
-              appErrorReportingEnabled = false;
+      systemd.tmpfiles.rules = [
+        "d /hatimthayyil/ai 0755 ${owner.username} users -"
+        "d /hatimthayyil/ai/worktrees 0755 ${owner.username} users -"
+      ];
+
+      home-manager.users.${owner.username} =
+        { config, ... }:
+        {
+          # `but worktree new` makes worktrees under ~/.gitbutler-worktrees. The link
+          # puts them in /hatimthayyil/ai/worktrees.
+          home.file.".gitbutler-worktrees".source =
+            config.lib.file.mkOutOfStoreSymlink "/hatimthayyil/ai/worktrees";
+
+          programs.gitbutler = {
+            enable = true;
+            package = llm-agents.but;
+            settings = {
+              telemetry = {
+                appMetricsEnabled = false;
+                appErrorReportingEnabled = false;
+              };
+              fetch.autoFetchIntervalMinutes = -1;
+              agentSkillNotices = false;
             };
-            fetch.autoFetchIntervalMinutes = -1;
-            agentSkillNotices = false;
           };
         };
-      };
     };
 }
