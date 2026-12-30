@@ -34,6 +34,7 @@
 
         # Development
         dev-software
+        kache
         cuda
         dev-web
         dev-electronics
