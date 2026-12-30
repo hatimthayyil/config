@@ -1,6 +1,6 @@
-FROM --platform=linux/amd64 golang:1.25.7-alpine3.22 AS build
+FROM --platform=linux/amd64 golang:1.26.12-alpine3.24 AS build
 
-ARG NIKS3_VERSION=1.7.0
+ARG NIKS3_VERSION=1.20.0
 
 RUN apk add --no-cache git ca-certificates
 RUN git clone --depth 1 --branch "v${NIKS3_VERSION}" https://github.com/Mic92/niks3.git /src

@@ -5,9 +5,9 @@ server coordinates uploads, signs narinfo files, and records cache references in
 Neon. Nix clients fetch cache objects directly from the public R2 hostname; they
 do not traverse the Worker or Container.
 
-The container image is built from the pinned upstream Niks3 `v1.6.0` release
-when Wrangler deploys it. Update `NIKS3_VERSION` in the [Dockerfile](Dockerfile)
-and test before upgrading.
+Wrangler builds the container image from the upstream release that
+`NIKS3_VERSION` pins in the [Dockerfile](Dockerfile). See [Upgrading](#upgrading)
+before changing it.
 
 ## First-time setup
 
@@ -23,7 +23,9 @@ and test before upgrading.
    `CLOUDFLARE_API_TOKEN`; store the owning account ID as
    `CLOUDFLARE_ACCOUNT_ID`.
 4. Create a dedicated Neon database and role. Its TLS-enabled connection string
-   is `NIKS3_DB`.
+   is `NIKS3_DB`. Use the direct one, without `-pooler` in the host name: the
+   server holds session locks while it migrates the database and collects garbage,
+   and Neon's pooler doesn't support them.
 5. Generate the two Niks3 secrets locally, then store their values through
    SecretSpec:
 
@@ -69,8 +71,9 @@ Point upload clients at the deployed Worker URL (`https://niks3.<account>
 
 ## CI integration
 
-GitHub Actions authenticates via OIDC — no static token in the workflow.
-`NIKS3_OIDC_CONFIG_JSON` scopes this down to a specific repository:
+GitHub Actions authenticates via OIDC, with no static token in the workflow.
+`NIKS3_OIDC_CONFIG_JSON` lists who may do what. A token gets the scopes of every
+rule it matches, and is refused when it matches none:
 
 ```json
 {
@@ -78,11 +81,51 @@ GitHub Actions authenticates via OIDC — no static token in the workflow.
     "github": {
       "issuer": "https://token.actions.githubusercontent.com",
       "audience": "https://niks3.<account>.workers.dev",
-      "bound_claims": { "repository": ["<owner>/<repo>"] }
+      "rules": [
+        {
+          "bound_claims": {
+            "repository": ["<owner>/<repo>"],
+            "ref": ["refs/heads/main"],
+            "event_name": ["push", "schedule", "workflow_dispatch"]
+          },
+          "scopes": ["write"]
+        },
+        {
+          "bound_claims": {
+            "repository": ["<owner>/<repo>"],
+            "event_name": ["pull_request"],
+            "actor_id": ["<GitHub user ID>"]
+          },
+          "scopes": ["write"]
+        },
+        { "bound_subject": [""], "scopes": ["write"], "pins": ["*"] }
+      ]
     }
   }
 }
 ```
+
+- `write` allows uploads. Garbage collection and deleting pins need `admin`, which
+  `NIKS3_API_TOKEN` always has.
+- `write` also allows creating and moving pins. The last rule matches no token and
+  reserves every pin name, which leaves pins to `NIKS3_API_TOKEN`.
+- `event_name` in the first rule keeps out `pull_request_target`, which also runs
+  with `ref` set to the default branch.
+- No claim says whether a pull request comes from a fork. GitHub gives no OIDC token
+  to pull requests from forks of a public repository, and `actor_id` limits the
+  rule to pull request runs that one user started.
+- Match on `repository`, not `sub`. Repositories created after 15 July 2026 have
+  numeric IDs in `sub`.
+- The server signs whatever a `write` token uploads, so every client that trusts the
+  cache trusts these workflows.
+
+Servers before 1.10.0 ignore `rules`. They would accept a token from any GitHub
+repository, with every permission. Deploy the newer server before storing a value
+with `rules`, and restore the older value before going back.
+
+A running container keeps the secrets it started with. After `sync-secrets`, the new
+value applies once the container has slept, after 15 minutes without a request, and
+started again. `process_start_time_seconds` in `/metrics` shows when it started.
 
 The workflow needs `permissions: id-token: write` and the
 [niks3-action](https://github.com/Mic92/niks3-action):
@@ -99,6 +142,45 @@ steps:
   - run: nix build .#foo
 ```
 
+## Upgrading
+
+The server migrates the database when it starts, and an older server may not start on
+the result. For each upgrade, read the release notes and
+[migrations](https://github.com/Mic92/niks3/tree/main/server/pg/migrations) in
+between, and check that the Go image in the Dockerfile satisfies upstream's `go.mod`.
+Upgrade the server before the clients.
+
+1. Back up the database. In Neon, create a branch from the current data. Also keep a
+   dump, with a `pg_dump` at least as new as the Neon server:
+
+   ```sh
+   secretspec run --reason "back up the Niks3 database" -- bash -c \
+     'nix shell nixpkgs#postgresql_18 -c pg_dump -Fc -f ~/niks3.dump "${NIKS3_DB/-pooler/}"'
+   ```
+
+2. Run `./infra/niks3/scripts/deploy`.
+3. Check `/readyz` and `/api/cache-config` on the Worker URL, then push a path and
+   read it back from the cache.
+4. Run no garbage collection until the upgrade is settled. A restored database would
+   list objects that it has deleted.
+
+### Going back from 1.20.0 to 1.7.0
+
+1. If `NIKS3_OIDC_CONFIG_JSON` has `rules`, restore the value without them, run
+   `sync-secrets`, and wait until the container has started again.
+2. Restore the older Dockerfile and deploy it. The server fails to start, because
+   1.20.0 changed the return type of a database function.
+3. Drop that function. The older server creates its own at the next request:
+
+   ```sh
+   secretspec run --reason "return Niks3 to 1.7.0" -- bash -c \
+     'nix shell nixpkgs#postgresql_18 -c psql "${NIKS3_DB/-pooler/}" -c "DROP FUNCTION commit_pending_closure(bigint)"'
+   ```
+
+This keeps what was uploaded since the upgrade. If the data itself is damaged, restore
+the Neon branch instead of step 3. Uploads since the backup then stay in R2 without a
+database record, so garbage collection never removes them.
+
 ## Garbage collection
 
 Niks3's GC is explicitly triggered, because its retention period is a policy
@@ -108,6 +190,9 @@ for example:
 ```sh
 niks3 gc --server-url https://niks3.<account>.workers.dev --older-than 720h
 ```
+
+An object is deleted only after two runs in a row found it unused, so space is freed
+one run late.
 
 Do not schedule GC until that retention policy and the expected cache growth
 have been reviewed.
