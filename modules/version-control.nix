@@ -120,7 +120,6 @@ in
             pkgs.git-machete
             pkgs.git-imerge
             pkgs.git-absorb
-            pkgs.git-ignore
           ];
         };
     };
