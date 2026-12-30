@@ -53,7 +53,8 @@ jobs:
       - id: update
         shell: bash
         run: .github/scripts/update.sh "$UPDATE" 2>&1 | tee -a "$RUNNER_TEMP/build.log"
-      # A scheduled run skips a key it already reported.
+      # A scheduled run skips a key it already reported. A temporary network
+      # error is reported without its key, so it is tried again.
       - id: seen
         if: steps.update.outputs.changed == 'true' && github.event_name == 'schedule'
         env:
