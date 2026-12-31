@@ -36,10 +36,6 @@ in
           url = "https://nix-community.cachix.org";
           key = "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=";
         };
-        helix = {
-          url = "https://helix.cachix.org";
-          key = "helix.cachix.org-1:ejp9KQpR1FBI2onstMQ34yogDm4OgU2ru6lIwPvuCVs=";
-        };
         thayyil = {
           url = "https://cache.thayyil.net";
           key = "cache.thayyil.net:OCyxFK7dzZQPwvpWU0SPSqjH9cpxTfREy/dIJSLRClM=";
@@ -74,7 +70,6 @@ in
       public = config.caches.select [
         "nixos"
         "nix-community"
-        "helix"
         "thayyil"
         "thalheim"
         "numtide"
