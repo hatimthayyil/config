@@ -18,7 +18,6 @@ in
 
           home.packages = [
             pkgs.zotero
-            pkgs.qnotero
             pkgs.monolith
             pkgs.suckit
             pkgs.xdot
