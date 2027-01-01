@@ -29,6 +29,7 @@ in
             antigravity-hub # Google Antigravity desktop app
             dsh
             gemini-cli
+            grok # Grok Build, xAI coding agent (grok, agent, cursor-agent)
             kimi-code
             opencode
             reasonix
