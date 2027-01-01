@@ -635,11 +635,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798776771,
-        "narHash": "sha256-e4+iEKRHdc422ZxXpDYOyH3MiCwhgU0jB6FvkTGEX1o=",
+        "lastModified": 1798800934,
+        "narHash": "sha256-3dkQVFL2liE6ZtvhH7UDza7GuBtPCEyKqbN9mBKRSX8=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "0ba35a7cc90bde0fface5ade51b481387d23dcc6",
+        "rev": "8b1885326d90adf09a88db661191b4d383c285c8",
         "type": "github"
       },
       "original": {
